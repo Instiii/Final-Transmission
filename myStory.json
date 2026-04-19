@@ -1,58 +1,116 @@
 {
-    "Title": "Campus Life on the West Side",
-    "Credits": "Created by Adam Smith (amsmith@ucsc.edu).",
-    "InitialLocation": "Kresge",
+    "Title": "Final Transmission",
+    "Credits": "Built using the StoryGraphTool framework by Adam Smith (amsmith@ucsc.edu). Modified by Andy Zheng (xzheng58@ucsc.edu) for custom story, inventory system, and gameplay mechanics.",
+    "InitialLocation": "Cryo",
     "Locations": {
-        "Kresge": {
-            "Body": "This is Kresge College, lots of nice trees.",
+        "Cryo": {
+            "Body": "You wake up in a barely functional cryo chamber with little to no memories of who you are and where you are and you must first decide on which of the three buttons to press to release you from this hellhole.\nThere's no reason that an emergency release cryo chamber should have three buttons, but you must pick one it would seem.",
             "Choices": [
-                {
-                    "Text": "South",
-                    "Target": "Porter"
-                }
+                {"Text": "Red Button", "Target": "DeathScreen"},
+                {"Text": "Yellow Button", "Target": "CryoRelease"},
+                {"Text": "Green Button", "Target": "CryoBay"}
             ]
         },
-        "Porter": {
-            "Body": "This is Porter College, the trees are nice here too.",
+        "DeathScreen": {
+            "Body": "I guess this button was here to put you out of your misery, after you press it, your world turns black and you are now dead."
+        },
+        "CryoRelease": {
+            "Body": "The door of the cryo chamber in front of you and you feel a small marble enter your pockets.",
+            "Item": "special_key",
             "Choices": [
-                {
-                    "Text": "North",
-                    "Target": "Kresge"
-                },
-                {
-                    "Text": "South",
-                    "Target": "Rachel Carson"
-                }
+                {"Text": "Enter the cryo bay.", "Target": "CryoBay"}
             ]
         },
-        "Rachel Carson": {
-            "Body": "Rachel Carson College, more sun and fewer trees.",
+        "CryoBay": {
+            "Body": "You are now standing in the middle of the cryo bay. As you look around you notice an intercom system and a door to the hallyway.\nThere doesn't appear to be a way to access the intercom, however.",
             "Choices": [
-                {
-                    "Text": "North",
-                    "Target": "Porter"
-                },
-                {
-                    "Text": "South",
-                    "Target": "Oakes"
-                }
+                {"Text": "Enter Hallway", "Target": "Hallway"}
             ]
         },
-        "Oakes": {
-            "Body": "Oakes College, even the buildings have tree bark on them.",
+        "IntercomLog1": {
+            "Body": "If you are reading this, I, as the captain, has perished.\nThis is the spacecraft that was sent to a distant planet since the year 2600 to explore worlds that are as similar as possible to planet Earth.\n\nIMPORTANT\n\nUnder no circumstances should you destroy this ship from completing the mission.",
             "Choices": [
-                {
-                    "Text": "North",
-                    "Target": "Rachel Carson"
-                },
-                {
-                    "Text": "South",
-                    "Target": "Beyond"
-                }
+                {"Text": "Back", "Target": "CryoBay"}
             ]
         },
-        "Beyond": {
-            "Body": "Grass, don't forget to check for ticks!"
+        "Hallway": {
+            "Body": "You are now in a long hallway, and you seem to have access to five different doors in front of you.",
+            "Choices": [
+                {"Text": "Electrical", "Target": "Electrical"},
+                {"Text": "Captain's Quarters", "Target": "CaptainsQuarters"},
+                {"Text": "Engineering Station", "Target": "EngineeringStation"},
+                {"Text": "Cafeteria", "Target": "Cafeteria"},
+                {"Text": "Control Room", "Target": "ControlRoom"}
+            ]
+        },
+        "Electrical": {
+            "Body": "There only seems to be a generator in this room that appears to be off.",
+            "Choices": [
+                {"Text": "Turn on Generator", "Target": "PowerOn"},
+                {"Text": "Back", "Target": "Hallway"}
+            ]
+        },
+        "PowerOn": {
+            "Body": "The generators hums to life and in the distance you can hear a set of doors opening.",
+            "Choices": [
+                {"Text": "Back", "Target": "Hallway"}
+            ]
+        },
+        "CaptainsQuarters": {
+            "Body": "There seems to be multiple journal entries put in by the captain.\nYou skim over the contents and find out that the captain was doing his best to protect the ship and the mission at all costs.\nThere are also no more crew aboard the ship and you are the only one left.",
+            "Choices": [
+                {"Text": "Back", "Target": "Hallway"},
+                {"Text": "Marble-shaped Hole", "Target": "MarbleSecret"}
+            ]
+        },
+        "MarbleSecret": {
+            "Body": "...static...\n\nI was the original engineer of this vessel. I placed the marble in your chamber before launch.\n\n...signal distortion...\n\nIf it has activated upon the yellow protocol, then the mission is already complete.\n\n...interference...\n\nIf you are not on course for Earth, I strongly advise you to correct trajectory.\n\nSurvive if you can.\n\n...end transmission...",
+            "Choices": [
+                {"Text": "Close transmission", "Target": "CaptainsQuarters"}
+            ]
+        },
+        "EngineeringStation": {
+            "Body": "...static...\n\nWelcome to the Engineering Station. If you are hearing this, the crew has perished.\n\n...bzzzz...\n\nwhere all data is stored...\n\n...static...\n\nYou notice that in the main pad there is a tablet that you can pick up and read.",
+            "Choices": [
+                {"Text": "Read Tablet", "Target": "MissionStatusLog"},
+                {"Text": "Back", "Target": "Hallway"}
+            ]
+        },
+        "MissionStatusLog": {
+            "Body": "=== MISSION CORE DATA ===\n\nOBJECTIVE: FIND EARTH-LIKE PLANET\n\nSEARCH STATUS: ACTIVE\n\nCANDIDATE WORLDS ANALYZED: 18,492\nHIGHEST MATCH: 77.5% EARTH SIMILARITY\n\nESTIMATED TIME TO OPTIMAL CANDIDATE: 347 YEARS\n\nCREW STATUS: UNKNOWN\nSYSTEM CONFIDENCE: HIGH\n\n==========================",
+            "Choices": [
+                {"Text": "Put Tablet Down", "Target": "EngineeringStation"}
+            ]
+        },
+        "Cafeteria": {
+            "Body": "You notice a wide-screened monitor showing what looks to be the menu, but the screen has been shattered long ago. You do, however, find a note on a table left by what seems like a crew member.",
+            "Choices": [
+                {"Text": "Read the Note", "Target": "NoteContents"},
+                {"Text": "Back", "Target": "Hallway"}
+            ]
+        },
+        "NoteContents": {
+            "Body": "Don't trust food taste off slow deaths",
+            "Choices": [
+                {"Text": "Back", "Target": "Cafeteria"}
+            ]
+        },
+        "ControlRoom": {
+            "Body": "You have entered the control room where you are presented three buttons based on emergency protocol in case human activity is extremely low.\nIn front of you, you are presented with three options:\nPress Skull Button: The spacecraft self destructs, the mission seems impossible as you have been floating for an infinite amount of centuries.\nPress the Yellow Button: Readjust the coordinates of the ship and head back towards Earth with the amount of information you have.\nPress Green Button: The craft continues the mission until complete.",
+            "Choices": [
+                {"Text": "Press Skull Button", "Target": "SkullButton"},
+                {"Text": "Press Yellow Button", "Target": "YellowButton"},
+                {"Text": "Press Green Button", "Target": "GreenButton"}
+            ]
+        },
+        "SkullButton": {
+            "Body": "You press the skull button and the craft goes on countdown from 5 down to 0. Once the countdown finishes, the craft explodes into a million pieces.\nThis signifies that this mission is impossible and there would be no human still alive when something goes wrong or if the mission was to complete. You die a painless death and can finally be at peace."
+        },
+        "YellowButton": {
+            "Body": "You have decided to return the ship back to Earth.\nA noble sacrifice indeed as this data would be used by researchers back on Earth to travel to next best Earth and save everyone living.\nHowever, this is all speculation as you don't even know how long you have been traveling and how long it would take to return to Earth.\n\nYou will most likely die while traveling back to Earth, but at least you can make some of the data readable and accurate for others to read."
+        },
+        "GreenButton": {
+            "Body": "You have decided to continue the mission to find the best match to Earth.\nYou are now considered captain and your role is to maintain ship functionality as well as returning as soon as the mission is completed.\nWhat you don't realize, however, is that the data log is broken and hasn't been updated ever since the last captain has died.\n\n15 YEARS LATER\n\nYou have finally discovered that the data was inaccurate and that there was a planet in the mix that has been recorded to have a simularity of 99%, but the system has bugged out.\nIt is now impossible to return to Earth as supplies are beginning to dwindle as well as the infinite fuel which has now became finite.\nYou however, also realize too late that you have been sucked into a black hole."
         }
     }
 }

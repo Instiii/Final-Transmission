@@ -1,38 +1,65 @@
 class Start extends Scene {
     create() {
-        this.engine.setTitle("Title goes here"); // TODO: replace this text using this.engine.storyData to find the story title
-        this.engine.addChoice("Begin the story");
+        this.engine.setTitle(this.engine.storyData.Title); // Title of the Game
+        this.engine.addChoice("Begin Mission");
     }
 
     handleChoice() {
-        this.engine.gotoScene(Location, "Home"); // TODO: replace this text by the initial location of the story
+        this.engine.gotoScene(Location, this.engine.storyData.InitialLocation); // First location once we begin the mission.
     }
 }
 
 class Location extends Scene {
     create(key) {
-        let locationData = undefined; // TODO: use `key` to get the data object for the current story location
-        this.engine.show("Body text goes here"); // TODO: replace this text by the Body of the location data
+
+        if (key === "PowerOn") {
+            this.engine.state.generatorOn = true;
+        }
+
+        if (key === "CryoRelease") {
+            this.engine.state.hasMarble = true;
+        }
         
-        if(true) { // TODO: check if the location has any Choices
-            for(let choice of ["example data"]) { // TODO: loop over the location's Choices
-                this.engine.addChoice("action text"); // TODO: use the Text of the choice
-                // TODO: add a useful second argument to addChoice so that the current code of handleChoice below works
+        this.engine.currentLocation = key;
+
+        let locationData = this.engine.storyData.Locations[key];
+        this.engine.show("<div class ='scene-text'>" + locationData.Body + "</div>"); 
+        
+        if(locationData.Choices) { 
+            for(let choice of locationData.Choices) { 
+                this.engine.addChoice(choice.Text, choice.Target); 
+                
             }
         } else {
-            this.engine.addChoice("The end.")
+            this.engine.addChoice("GAME OVER")
         }
-    }
+    }   
 
-    handleChoice(choice) {
-        if(choice) {
-            this.engine.show("&gt; "+choice.Text);
-            this.engine.gotoScene(Location, choice.Target);
-        } else {
+    handleChoice(target) {
+
+        //Engineering Station Lock
+        if (target === "EngineeringStation" && !this.engine.state.generatorOn) {
+            this.engine.show("The door is locked and cannot be pried open. It seems to require power from somewhere.");
+            this.engine.addChoice("Go back", this.engine.currentLocation);
+            return;
+        }
+
+        //Marble Lock
+        if (target === "MarbleSecret" && !this.engine.state.hasMarble) {
+            this.engine.show("It doesn't seem like you have a marble on you. This might be a secret that has been placed there intentionally.");
+            this.engine.addChoice("Go back", this.engine.currentLocation);
+            return;
+        }
+
+        if(!target) {
+            //this.engine.show("&gt; "+choice.Text);
             this.engine.gotoScene(End);
+        } else {
+            this.engine.gotoScene(Location, target);
         }
     }
 }
+
 
 class End extends Scene {
     create() {

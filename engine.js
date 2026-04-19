@@ -9,6 +9,12 @@ class Engine {
         this.firstSceneClass = firstSceneClass;
         this.storyDataUrl = storyDataUrl;
 
+        // Game States
+        this.state = {
+            generatorOn: false,
+            hasMarble: false
+        };
+
         this.header = document.body.appendChild(document.createElement("h1"));
         this.output = document.body.appendChild(document.createElement("div"));
         this.actionsContainer = document.body.appendChild(document.createElement("div"));
@@ -24,6 +30,7 @@ class Engine {
     }
 
     gotoScene(sceneClass, data) {
+        this.clear();
         this.scene = new sceneClass(this);
         this.scene.create(data);
     }
@@ -48,6 +55,11 @@ class Engine {
         let div = document.createElement("div");
         div.innerHTML = msg;
         this.output.appendChild(div);
+    }
+
+    clear() {
+        this.output.innerHTML = "";
+        this.actionsContainer.innerHTML = "";
     }
 }
 
